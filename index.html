@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Batch compliance review</title>
+  <style>:root {
+  --bg: #0c1421;
+  --card: #131f30;
+  --edge: #2b3d52;
+  --ink: #e7f1f8;
+  --sub: #a4b9cd;
+  --muted: #19293d;
+  --select: #153443;
+  --highlight: #63e2c3;
+  --btn: #71e7cd;
+  --btntext: #102627;
+  --warm: #ffba94;
+  --warmpale: #482f2b;
+  --mid: #f4d593;
+  --midpale: #443b25;
+  --good: #7be6c7;
+  --goodpale: #143f3c;
+  --line: #455b70;
+  --bar: #274857;
+  --radius: 10px;
+  --bright: #7ff5d0;
+  --hero: #12383e;
+  --hero-secondary: #b8d5d8;
+  --hero-fg: #e9fff9;
+  --hero-track: #31615e;
+}
+header {
+  background: #0e1929;
+  border-bottom: 1px solid var(--edge);
+}
+#metrics {
+  gap: 12px;
+}
+.metric {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+}
+.metric:first-child {
+  border-color: #22635e;
+}
+h1 {
+  letter-spacing: -0.035em;
+}
+.brand,
+.stamp time,
+td strong,
+.ident,
+.event time,
+.amount {
+  font-family: ui-monospace, Consolas, monospace;
+}
+.event {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 12px;
+  align-items: start;
+  font-size: 13px;
+}
+.event time {
+  color: var(--highlight);
+  font-weight: 600;
+}
+.event span {
+  padding: 0 0 9px 16px;
+  border-left: 1px solid var(--line);
+  position: relative;
+}
+.event:last-child span {
+  padding-bottom: 0;
+  border-left-color: transparent;
+}
+.event span:before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  background: var(--highlight);
+  border-radius: 50%;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font:
+    15px/1.5 system-ui,
+    -apple-system,
+    Segoe UI,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  width: min(1240px, 94%);
+  margin: auto;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button,
+select {
+  cursor: pointer;
+}
+input {
+  min-width: 0;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 3px;
+}
+button {
+  font-weight: 600;
+}
+small,
+footer,
+p {
+  color: var(--sub);
+}
+.head,
+.brand,
+.intro,
+.stamp,
+.solid,
+.tabs,
+.scopes,
+.filters,
+.search,
+#status,
+.detailtop,
+.cardhead,
+.related,
+.subtotal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.head,
+.intro,
+.scopes,
+.detailtop,
+.cardhead,
+.subtotal {
+  justify-content: space-between;
+}
+.head {
+  padding: 16px 0;
+}
+.brand {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.stamp {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.stamp span {
+  padding: 4px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+}
+.intro {
+  margin: 29px 0 22px;
+}
+h1 {
+  font-size: clamp(28px, 3vw, 37px);
+  line-height: 1.18;
+}
+.intro p {
+  margin-top: 7px;
+  font-size: 14px;
+}
+.solid {
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: var(--btntext);
+  background: var(--btn);
+  font-size: 14px;
+}
+.solid:not(:disabled):hover {
+  filter: brightness(0.92);
+}
+#metrics {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+}
+.metric {
+  padding: 20px 24px;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+.metric b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.metric strong {
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.3;
+  letter-spacing: -1px;
+  margin: 6px 0 3px;
+}
+.metric small {
+  font-size: 13px;
+}
+.metric:first-child {
+  color: var(--hero-fg);
+  background: var(--hero);
+}
+.metric:first-child b,
+.metric:first-child small {
+  color: var(--hero-secondary);
+}
+.metric:first-child strong {
+  color: var(--bright);
+}
+.metric strong em {
+  font-size: 0.57em;
+  letter-spacing: 0;
+  font-style: normal;
+}
+.track {
+  height: 5px;
+  border-radius: 99px;
+  background: var(--bar);
+  overflow: hidden;
+  margin-top: 12px;
+}
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--highlight);
+}
+.metric:first-child .track {
+  background: var(--hero-track);
+}
+.metric:first-child .fill {
+  background: var(--bright);
+}
+.tabs {
+  gap: 26px;
+  margin: 17px 0 18px;
+  border-bottom: 1px solid var(--edge);
+}
+.tabs button {
+  font-size: 15px;
+  padding: 12px 1px 11px;
+  color: var(--sub);
+  border-bottom: 3px solid transparent;
+}
+.tabs button[aria-pressed="true"] {
+  color: var(--highlight);
+  border-bottom-color: currentColor;
+}
+#work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(330px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.panel {
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--edge);
+  overflow: hidden;
+}
+.tools {
+  padding: 18px 19px 13px;
+}
+.search,
+select {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 14px;
+  height: 40px;
+  padding: 0 12px;
+}
+select {
+  max-width: 49%;
+  min-width: 0;
+}
+.search {
+  flex: 1;
+  min-width: 0;
+}
+.search svg {
+  color: var(--sub);
+  flex-shrink: 0;
+}
+input {
+  width: 100%;
+  height: 100%;
+}
+input::placeholder {
+  color: var(--sub);
+}
+.scopes {
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#status {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+#status button {
+  padding: 6px 11px;
+  color: var(--sub);
+  border-radius: 6px;
+  font-size: 13px;
+}
+#status button[aria-pressed="true"] {
+  background: var(--select);
+  color: var(--highlight);
+}
+#status button:hover,
+.tabs button:hover,
+.link:hover {
+  text-decoration: underline;
+}
+#count {
+  font-size: 12px;
+}
+table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 14px;
+}
+th,
+td {
+  border-top: 1px solid var(--edge);
+  padding: 11px 10px;
+}
+th {
+  background: var(--muted);
+  font-size: 11px;
+  color: var(--sub);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  font-weight: 650;
+}
+th:first-child,
+td:first-child {
+  padding-left: 20px;
+}
+th:last-child,
+td:last-child {
+  padding-right: 20px;
+  text-align: right;
+}
+th:nth-child(3),
+td:nth-child(3) {
+  text-align: right;
+}
+td:first-child {
+  min-width: 110px;
+}
+td small {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+tbody tr {
+  cursor: pointer;
+}
+tbody tr:hover {
+  background: var(--muted);
+}
+tbody tr.active {
+  background: var(--select);
+}
+tbody tr.active td:first-child {
+  box-shadow: inset 4px 0 var(--highlight);
+}
+td button {
+  font-size: 14px;
+  text-align: left;
+  line-height: 1.3;
+  color: var(--ink);
+  font-weight: 600;
+}
+td button:hover {
+  text-decoration: underline;
+}
+td strong {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.amount {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.chip {
+  display: inline-block;
+  border-radius: 5px;
+  font-weight: 650;
+  font-size: 12px;
+  padding: 4px 9px;
+  white-space: nowrap;
+  background: var(--muted);
+  color: var(--sub);
+}
+.open,
+.high {
+  color: var(--warm);
+  background: var(--warmpale);
+}
+.medium {
+  color: var(--mid);
+  background: var(--midpale);
+}
+.closed {
+  color: var(--good);
+  background: var(--goodpale);
+}
+#detail {
+  padding: 21px 23px;
+  outline: none;
+  scroll-margin-top: 12px;
+}
+.ident {
+  font-size: 13px;
+  color: var(--highlight);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin: 14px 0 5px;
+}
+#detail p,
+.rulecard p {
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+h3 {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  margin: 15px 0 4px;
+}
+.box {
+  padding: 13px 15px;
+  background: var(--muted);
+  border-radius: 8px;
+  margin: 15px 0 13px;
+}
+.box h3 {
+  margin: 0 0 5px;
+}
+.box p {
+  color: var(--ink);
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--edge);
+  margin: 18px 0 12px;
+}
+.link {
+  color: var(--highlight);
+  font-size: 13px;
+}
+.related {
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+#empty,
+.subtotal {
+  padding: 15px 20px;
+}
+.subtotal {
+  font-size: 13px;
+  color: var(--sub);
+  border-top: 1px solid var(--edge);
+}
+.subtotal strong {
+  color: var(--ink);
+}
+#matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.rulecard {
+  padding: 21px 23px;
+}
+.rulecard .link {
+  margin-top: 16px;
+}
+footer {
+  padding: 22px 0 32px;
+  font-size: 12px;
+}
+#back {
+  display: none;
+}
+@media (max-width: 1080px) {
+  #work {
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    gap: 12px;
+  }
+  .metric {
+    padding: 16px;
+  }
+  th,
+  td {
+    padding: 11px 6px;
+  }
+  th:first-child,
+  td:first-child {
+    padding-left: 12px;
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: 12px;
+  }
+  #detail {
+    padding: 17px;
+  }
+  .tools {
+    padding: 14px;
+  }
+}
+@media (max-width: 950px) {
+  #work {
+    display: block;
+  }
+  #detail {
+    margin-top: 12px;
+  }
+  #back {
+    display: inline-block;
+    margin-top: 18px;
+  }
+  #metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metric:nth-child(n + 3) {
+    border-top: 1px solid var(--edge);
+  }
+  .metric:nth-child(3) {
+    border-left: 0 !important;
+  }
+  .head,
+  .intro {
+    flex-wrap: wrap;
+  }
+  .stamp {
+    font-size: 12px;
+  }
+  .intro {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 650px) {
+  .wrap {
+    width: 92%;
+  }
+  .intro p {
+    font-size: 13px;
+  }
+  .solid {
+    font-size: 13px;
+    padding: 9px 13px;
+  }
+  .head {
+    padding: 11px 0;
+    gap: 7px;
+  }
+  .brand {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .stamp {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .stamp span {
+    border: none;
+    padding: 0;
+  }
+  .stamp span:after {
+    content: " ·";
+  }
+  .metric {
+    padding: 12px;
+  }
+  .metric strong {
+    font-size: 22px;
+    letter-spacing: -0.6px;
+  }
+  .metric b,
+  .metric small {
+    font-size: 12px;
+  }
+  #metrics {
+    gap: 0;
+    align-items: stretch;
+  }
+  .tabs {
+    margin: 10px 0 13px;
+  }
+  .tabs button {
+    font-size: 14px;
+  }
+  .filters {
+    display: grid;
+    gap: 9px;
+  }
+  select {
+    max-width: 100%;
+    width: 100%;
+  }
+  #status button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  #count {
+    margin-top: 5px;
+  }
+  #matrix {
+    grid-template-columns: 1fr;
+  }
+  table,
+  tbody,
+  td {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 8px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--edge);
+  }
+  tbody tr.active {
+    box-shadow: inset 3px 0 var(--highlight);
+  }
+  tbody tr.active td:first-child {
+    box-shadow: none;
+  }
+  td,
+  td:first-child,
+  td:last-child {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  td:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  td:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  td:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  td small {
+    font-size: 11px;
+  }
+  td button,
+  .amount {
+    font-size: 13px;
+  }
+  #empty,
+  .subtotal {
+    padding: 12px 14px;
+  }
+}
+#brief {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.briefstart {
+  grid-column: 1/-1;
+  max-width: 880px;
+  margin-bottom: 5px;
+}
+.briefstart h2 {
+  margin-top: 0;
+}
+#brief article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+#brief button {
+  margin-top: auto;
+  padding-top: 16px;
+  text-align: left;
+}
+#brief p:last-of-type {
+  margin-bottom: 5px;
+}
+@media (max-width: 720px) {
+  #brief {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .tabs {
+    gap: 15px;
+    justify-content: space-between;
+  }
+  .tabs button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .tabs {
+    gap: 6px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 650px) {
+  #metrics {
+    gap: 7px;
+  }
+  .metric {
+    padding: 10px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><rect x="1" y="2" width="32" height="28" rx="7" stroke="#63e2c3" stroke-width="1.8" fill="#153946"/><path d="m8 10 6 6-6 6m9-1h8" fill="none" stroke="#63e2c3" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/></svg> Mainframe Operations</div>
+    <div class="stamp"><span>Synthetic data</span><time id="stamp"></time></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Batch compliance review</h1>
+      <p id="subtitle"></p>
+    </div>
+    <button id="export" class="solid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export filtered CSV</button>
+  </div>
+  <section id="metrics" aria-label="Full review metrics"></section>
+  <nav class="tabs" aria-label="Views">
+    <button aria-pressed="true" id="casesTab">Findings</button>
+    <button aria-pressed="false" id="controlsTab">Control matrix</button>
+    <button aria-pressed="false" id="briefTab" lang="pl">Omówienie PL</button>
+  </nav>
+  <section id="brief" lang="pl" hidden><div class="briefstart">
+  <h2>Co przekazać porannej zmianie?</h2>
+  <p>Nocna zmiana trwa od 22:00 do 06:00 UTC. O 08:00 kontroler ponawia testy po otrzymaniu dodatkowych dowodów. Przy każdym zdarzeniu rozróżnij czas wykonania czynności i moment, w którym jej potwierdzenie trafiło do kontrolera. To fikcyjny scenariusz z 18 i 19 grudnia 2026 r.</p>
+</div>
+<article class="panel rulecard">
+  <span class="ident">01 / PAYPOST</span>
+  <h2>Zgoda na czas, dowód po zmianie</h2>
+  <p>Zadanie zakończyło się awaryjnie o 23:56. Operator dokonał eskalacji o 00:13. Upłynęło 17 minut przy limicie 15 minut. Kolejny przebieg zakończył się pomyślnie o 00:27.</p>
+  <h3>Co zamknąć o 08:00?</h3>
+  <p>Zgodę na restart wydano o 00:09, przed startem o 00:14. Potwierdzenie APR-851 wpłynęło o 06:40. Można zamknąć kwestię zgody. Opóźnienie eskalacji pozostaje do wyjaśnienia przez kierownika zmiany.</p>
+  <button class="link" data-find="PAYPOST">Sprawdź oś czasu →</button>
+</article>
+<article class="panel rulecard">
+  <span class="ident">02 / CARDCLR</span>
+  <h2>Kod RC00, a brakuje dwóch rekordów</h2>
+  <p>Ponowny przebieg ruszył o 00:56. Zgodę wydano dopiero o 00:59. Wynik zawiera 8 448 z oczekiwanych 8 450 rekordów.</p>
+  <h3>Decyzja</h3>
+  <p>Wstrzymać przekazanie wyniku do czasu uzgodnienia danych. Porównać identyfikatory rekordów i sprawdzić duplikaty. Osobno wyjaśnić z kierownikiem, dlaczego zadanie uruchomiono przed uzyskaniem zgody.</p>
+  <button class="link" data-find="CARDCLR">Zobacz obie nieprawidłowości →</button>
+</article>
+<article class="panel rulecard">
+  <span class="ident">03 / ACCTSUM</span>
+  <h2>Brak śladu uruchomienia</h2>
+  <p>Według harmonogramu zadanie powinno zakończyć się do 04:50. W eksporcie brakuje przebiegu. Analiza wyłącznie uruchomionych zadań pominęłaby tę pozycję.</p>
+  <h3>Decyzja</h3>
+  <p>Poprosić zespół planowania o potwierdzenie wykonania i sprawdzić kompletność eksportu. Ustalić, które zespoły oczekują wyniku. Nie zakładać, że sam brak wpisu przesądza o awarii.</p>
+  <button class="link" data-find="ACCTSUM">Sprawdź termin →</button>
+</article>
+<article class="panel rulecard">
+  <span class="ident">04 / FXEXPORT</span>
+  <h2>Kiedy można zamknąć ustalenie?</h2>
+  <p>Przy przekazaniu zmiany brakowało raportu. Potwierdzenie CTL-859 dostarczone o 06:50 pokazuje, że już o 04:52 sprawdzono 920 rekordów. Zgadza się to z oczekiwaną liczbą.</p>
+  <h3>Decyzja</h3>
+  <p>Zamknąć ustalenie dotyczące uzgodnienia liczby rekordów. Sprawdzenie treści rekordów wymagałoby dodatkowych danych.</p>
+  <button class="link" data-find="FXEXPORT">Otwórz dowód zamknięcia →</button>
+</article>
+</section>
+  <section id="matrix" hidden></section>
+  <div id="work">
+    <section class="queue panel">
+      <div class="tools">
+        <div class="filters">
+          <div class="search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg>
+            <input id="query" type="search" autocomplete="off" placeholder="Job, run ID or evidence" aria-label="Search findings">
+          </div>
+          <select id="rule" aria-label="Control"><option value="">All controls</option></select>
+        </div>
+        <div class="scopes">
+          <div id="status" role="group" aria-label="Finding status">
+            <button aria-pressed="true">All</button>
+            <button aria-pressed="false">Open</button>
+            <button aria-pressed="false">Closed</button>
+            <button aria-pressed="false">High severity</button>
+          </div>
+          <small id="count" aria-live="polite"></small>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Job</th><th>Control</th><th>Time · UTC</th><th>Status</th></tr></thead>
+        <tbody id="lines"></tbody>
+      </table>
+      <p id="empty" hidden>No matching findings. <button id="clear" class="link">Clear filters</button></p>
+      <div class="subtotal" id="subtotal"></div>
+    </section>
+    <aside id="detail" class="panel" tabindex="-1" aria-label="Selected finding"></aside>
+  </div>
+  <footer>
+    <p>Synthetic z/OS-style batch records. Times are UTC across midnight. The job timeline includes evidence received after handover. A successful retry does not erase an earlier breach.</p>
+    <p>Summary figures cover the full review. Filters affect the findings list and CSV export.</p>
+  </footer>
+</main>
+<script type="application/json" id="snapshot">{"as_of": "2026-12-19", "population": 30, "controls": [{"id": "MF01", "name": "Escalation SLA", "owner": "Shift lead", "rule": "Escalate every non-accepted result within 15 minutes of the run ending.", "risk": "Delayed response can affect dependent jobs and customer deadlines.", "proof": "An incident reference, escalation timestamp and matching failed run ID."}, {"id": "MF02", "name": "Restart approval", "owner": "Duty manager", "rule": "An independent duty lead must approve each retry after failure and before restart.", "risk": "An unapproved replay can post duplicate entries.", "proof": "A dated approval tied to the retry, with the lead and operator identified."}, {"id": "MF03", "name": "Completion cutoff", "owner": "Batch service owner", "rule": "Each job must finish with a result allowed by its schedule by the cutoff.", "risk": "A missing or delayed output can leave downstream reports incomplete.", "proof": "A scheduler run ID, an accepted result and an end time by the cutoff."}, {"id": "MF04", "name": "Output reconciliation", "owner": "Data control lead", "rule": "For jobs with a manifest, confirm the final accepted output row count by handover.", "risk": "A successful return code can conceal missing or duplicated records.", "proof": "A control total matching the manifest, tied to the accepted run."}], "attempts": 33, "evidence_records": 21, "tested": {"MF01": 5, "MF02": 4, "MF03": 30, "MF04": 13}, "start": "2026-12-18T22:00Z", "handover": "2026-12-19T06:00Z", "retest_at": "2026-12-19T08:00Z", "findings": [{"id": "MF01-J04010", "control": "MF01", "time": "23:56", "evidence": "J04010 ended ABEND at 23:56. INC-850 at 00:13, 17 min against a 15 min limit.", "action": "Check the incident log and escalate any unresolved delay to the shift lead.", "severity": "High", "subject": "PAYPOST", "label": "Payments", "status": "Open", "retest": "Unresolved at 08:00. J04010 ended ABEND at 23:56. INC-850 at 00:13, 17 min against a 15 min limit.", "events": [{"time": "23:40", "text": "J04010 started by OP01"}, {"time": "23:56", "text": "J04010 ended ABEND (exception)"}, {"time": "00:09", "text": "Approval APR-851 by LEAD1"}, {"time": "00:13", "text": "Escalation INC-850 by OP01"}, {"time": "00:14", "text": "J04011 started by OP01"}, {"time": "00:27", "text": "J04011 ended RC00 (accepted)"}, {"time": "00:30", "text": "Scheduled completion cutoff"}, {"time": "00:31", "text": "Output check CTL-852 by CTRL1 · 12,600 of 12,600 rows"}, {"time": "06:00", "text": "Shift handover"}, {"time": "06:40", "text": "APR-851 received for retest"}]}, {"id": "MF02-J04011", "control": "MF02", "time": "00:14", "evidence": "J04011 restarted by OP01 at 00:14. No approval available.", "action": "Verify independent prior approval and review any replay impact with the duty manager.", "severity": "High", "subject": "PAYPOST", "label": "Payments", "status": "Closed", "retest": "Verified at 08:00. J04011 restarted by OP01 at 00:14. APR-851 from LEAD1 at 00:09.", "events": [{"time": "23:40", "text": "J04010 started by OP01"}, {"time": "23:56", "text": "J04010 ended ABEND (exception)"}, {"time": "00:09", "text": "Approval APR-851 by LEAD1"}, {"time": "00:13", "text": "Escalation INC-850 by OP01"}, {"time": "00:14", "text": "J04011 started by OP01"}, {"time": "00:27", "text": "J04011 ended RC00 (accepted)"}, {"time": "00:30", "text": "Scheduled completion cutoff"}, {"time": "00:31", "text": "Output check CTL-852 by CTRL1 · 12,600 of 12,600 rows"}, {"time": "06:00", "text": "Shift handover"}, {"time": "06:40", "text": "APR-851 received for retest"}]}, {"id": "MF02-J04013", "control": "MF02", "time": "00:56", "evidence": "J04013 restarted by OP01 at 00:56. APR-854 from LEAD1 at 00:59.", "action": "Verify independent prior approval and review any replay impact with the duty manager.", "severity": "High", "subject": "CARDCLR", "label": "Cards", "status": "Open", "retest": "Unresolved at 08:00. J04013 restarted by OP01 at 00:56. APR-854 from LEAD1 at 00:59.", "events": [{"time": "00:30", "text": "J04012 started by OP01"}, {"time": "00:45", "text": "J04012 ended RC04 (exception)"}, {"time": "00:53", "text": "Escalation INC-853 by OP01"}, {"time": "00:56", "text": "J04013 started by OP01"}, {"time": "00:59", "text": "Approval APR-854 by LEAD1"}, {"time": "01:05", "text": "J04013 ended RC00 (accepted)"}, {"time": "01:13", "text": "Output check CTL-855 by CTRL1 · 8,448 of 8,450 rows"}, {"time": "01:20", "text": "Scheduled completion cutoff"}, {"time": "06:00", "text": "Shift handover"}]}, {"id": "MF04-J04013", "control": "MF04", "time": "01:05", "evidence": "J04013 expected 8,450 rows. CTL-855 shows 8,448 at 01:13.", "action": "Reconcile the output against the source manifest before downstream release.", "severity": "Medium", "subject": "CARDCLR", "label": "Cards", "status": "Open", "retest": "Unresolved at 08:00. J04013 expected 8,450 rows. CTL-855 shows 8,448 at 01:13.", "events": [{"time": "00:30", "text": "J04012 started by OP01"}, {"time": "00:45", "text": "J04012 ended RC04 (exception)"}, {"time": "00:53", "text": "Escalation INC-853 by OP01"}, {"time": "00:56", "text": "J04013 started by OP01"}, {"time": "00:59", "text": "Approval APR-854 by LEAD1"}, {"time": "01:05", "text": "J04013 ended RC00 (accepted)"}, {"time": "01:13", "text": "Output check CTL-855 by CTRL1 · 8,448 of 8,450 rows"}, {"time": "01:20", "text": "Scheduled completion cutoff"}, {"time": "06:00", "text": "Shift handover"}]}, {"id": "MF01-J04014", "control": "MF01", "time": "01:20", "evidence": "J04014 ended RC08 at 01:20. No escalation record available. Due by 01:35.", "action": "Check the incident log and escalate any unresolved delay to the shift lead.", "severity": "High", "subject": "GLMERGE", "label": "General ledger", "status": "Closed", "retest": "Verified at 08:00. J04014 ended RC08 at 01:20. INC-856 at 01:29, 9 min against a 15 min limit.", "events": [{"time": "01:05", "text": "J04014 started by OP01"}, {"time": "01:20", "text": "J04014 ended RC08 (exception)"}, {"time": "01:29", "text": "Escalation INC-856 by OP01"}, {"time": "01:30", "text": "Approval APR-857 by LEAD1"}, {"time": "01:39", "text": "J04015 started by OP01"}, {"time": "01:45", "text": "Scheduled completion cutoff"}, {"time": "01:52", "text": "J04015 ended RC00 (accepted)"}, {"time": "02:00", "text": "Output check CTL-858 by CTRL1 · 26,790 of 26,790 rows"}, {"time": "06:00", "text": "Shift handover"}, {"time": "06:28", "text": "INC-856 received for retest"}]}, {"id": "MF03-GLMERGE", "control": "MF03", "time": "01:45", "evidence": "Due by 01:45. J04015 ended RC00 at 01:52.", "action": "Confirm completion with scheduling, assess downstream impact and record the handover decision.", "severity": "High", "subject": "GLMERGE", "label": "General ledger", "status": "Open", "retest": "Unresolved at 08:00. Due by 01:45. J04015 ended RC00 at 01:52.", "events": [{"time": "01:05", "text": "J04014 started by OP01"}, {"time": "01:20", "text": "J04014 ended RC08 (exception)"}, {"time": "01:29", "text": "Escalation INC-856 by OP01"}, {"time": "01:30", "text": "Approval APR-857 by LEAD1"}, {"time": "01:39", "text": "J04015 started by OP01"}, {"time": "01:45", "text": "Scheduled completion cutoff"}, {"time": "01:52", "text": "J04015 ended RC00 (accepted)"}, {"time": "02:00", "text": "Output check CTL-858 by CTRL1 · 26,790 of 26,790 rows"}, {"time": "06:00", "text": "Shift handover"}, {"time": "06:28", "text": "INC-856 received for retest"}]}, {"id": "MF01-J04017", "control": "MF01", "time": "03:18", "evidence": "J04017 ended ABEND at 03:18. No escalation record available. Due by 03:33.", "action": "Check the incident log and escalate any unresolved delay to the shift lead.", "severity": "High", "subject": "RISKETL", "label": "Risk", "status": "Open", "retest": "Unresolved at 08:00. J04017 ended ABEND at 03:18. No escalation record available. Due by 03:33.", "events": [{"time": "03:06", "text": "J04017 started by OP02"}, {"time": "03:18", "text": "J04017 ended ABEND (exception)"}, {"time": "04:15", "text": "Scheduled completion cutoff"}, {"time": "06:00", "text": "Shift handover"}]}, {"id": "MF03-RISKETL", "control": "MF03", "time": "04:15", "evidence": "Due by 04:15. J04017 ended ABEND at 03:18.", "action": "Confirm completion with scheduling, assess downstream impact and record the handover decision.", "severity": "High", "subject": "RISKETL", "label": "Risk", "status": "Open", "retest": "Unresolved at 08:00. Due by 04:15. J04017 ended ABEND at 03:18.", "events": [{"time": "03:06", "text": "J04017 started by OP02"}, {"time": "03:18", "text": "J04017 ended ABEND (exception)"}, {"time": "04:15", "text": "Scheduled completion cutoff"}, {"time": "06:00", "text": "Shift handover"}]}, {"id": "MF04-J04016", "control": "MF04", "time": "04:45", "evidence": "J04016 expected 920 rows. No output total available.", "action": "Reconcile the output against the source manifest before downstream release.", "severity": "Medium", "subject": "FXEXPORT", "label": "Treasury", "status": "Closed", "retest": "Verified at 08:00. J04016 expected 920 rows. CTL-859 shows 920 at 04:52.", "events": [{"time": "04:26", "text": "J04016 started by OP01"}, {"time": "04:45", "text": "J04016 ended RC00 (accepted)"}, {"time": "04:52", "text": "Output check CTL-859 by CTRL1 · 920 of 920 rows"}, {"time": "05:00", "text": "Scheduled completion cutoff"}, {"time": "06:00", "text": "Shift handover"}, {"time": "06:50", "text": "CTL-859 received for retest"}]}, {"id": "MF03-ACCTSUM", "control": "MF03", "time": "04:50", "evidence": "Due by 04:50. No run in the scheduler extract.", "action": "Confirm completion with scheduling, assess downstream impact and record the handover decision.", "severity": "High", "subject": "ACCTSUM", "label": "Accounts", "status": "Open", "retest": "Unresolved at 08:00. Due by 04:50. No run in the scheduler extract.", "events": [{"time": "04:50", "text": "Scheduled completion cutoff"}, {"time": "06:00", "text": "Shift handover"}]}]}</script>
+<script>"use strict";
+const byId = (id) => document.getElementById(id);
+const data = JSON.parse(byId("snapshot").textContent);
+const { controls, findings } = data;
+const control = (id) => controls.find((c) => c.id === id);
+const escapeText = (value) =>
+  String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const open = (rows) => rows.filter((r) => r.status === "Open");
+const distinct = (rows) => new Map(rows.map((r) => [r.subject, r]));
+const remaining = open(findings);
+const subjects = distinct(findings).size;
+const pending = distinct(remaining).size;
+const high = remaining.filter((r) => r.severity === "High").length;
+const fmt = (date) =>
+  new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+const badge = (s) =>
+  '<span class="chip ' + s.toLowerCase() + '">' + escapeText(s) + "</span>";
+function metric(label, value, context, num, den) {
+  const pct = den ? Math.min(100, (100 * num) / den) : 0;
+  return (
+    '<div class="metric"><b>' +
+    label +
+    "</b><strong>" +
+    value +
+    "</strong><small>" +
+    context +
+    '</small><div class="track" aria-hidden="true"><div class="fill" style="width:' +
+    pct +
+    '%"></div></div></div>'
+  );
+}
+const clock = (stamp) => stamp.slice(11, 16);
+byId("stamp").textContent = fmt(data.as_of) + " · UTC";
+byId("subtitle").textContent =
+  fmt(data.start) +
+  " " +
+  clock(data.start) +
+  " – " +
+  fmt(data.handover) +
+  " " +
+  clock(data.handover) +
+  " UTC · " +
+  data.attempts +
+  " runs · Retest " +
+  clock(data.retest_at);
+byId("metrics").innerHTML = [
+  metric(
+    "Jobs requiring follow-up",
+    pending + " <em>of " + data.population + "</em>",
+    subjects + " jobs flagged at handover",
+    pending,
+    data.population,
+  ),
+  metric(
+    "Open findings",
+    remaining.length + " <em>of " + findings.length + "</em>",
+    "After the " + clock(data.retest_at) + " retest",
+    remaining.length,
+    findings.length,
+  ),
+  metric(
+    "High severity",
+    high + " <em>open</em>",
+    "Across " +
+      distinct(remaining.filter((r) => r.severity === "High")).size +
+      " jobs",
+    high,
+    remaining.length,
+  ),
+  metric(
+    "Closed at retest",
+    findings.length - remaining.length,
+    "Evidence gaps resolved",
+    findings.length - remaining.length,
+    findings.length,
+  ),
+].join("");
+const displayValue = (f) => escapeText(f.time);
+const exportValue = (f) => f.time;
+const subtotal = (rows) =>
+  "<span>Distinct jobs in view · " +
+  distinct(rows).size +
+  "</span><strong>" +
+  open(rows).length +
+  " open findings</strong>";
+const caseSummary = (rows) =>
+  open(rows).length
+    ? "Job follow-up · " +
+      open(rows).length +
+      " open of " +
+      rows.length +
+      " flagged"
+    : "All findings for this job closed";
+const timeline = (f) =>
+  "<h3>Job timeline · UTC</h3>" +
+  f.events
+    .map(
+      (e) =>
+        '<div class="event"><time>' +
+        escapeText(e.time) +
+        "</time><span>" +
+        escapeText(e.text) +
+        "</span></div>",
+    )
+    .join("");
+
+const queue = byId("lines"),
+  aside = byId("detail");
+const search = byId("query"),
+  rule = byId("rule");
+const statusButtons = Array.from(byId("status").children);
+let current = "MF01-J04010";
+let selection = [],
+  status = "All";
+for (const c of controls) rule.add(new Option(c.id + " · " + c.name, c.id));
+
+function row(f) {
+  const name = control(f.control).name;
+  return (
+    '<tr class="' +
+    (current === f.id ? "active" : "") +
+    '"><td><strong>' +
+    escapeText(f.subject) +
+    "</strong><small>" +
+    escapeText(f.label) +
+    "</small></td>" +
+    '<td><button type="button" aria-pressed="' +
+    (current === f.id) +
+    '" aria-label="' +
+    escapeText(f.subject + " " + name) +
+    '">' +
+    escapeText(name) +
+    "</button><small>" +
+    escapeText(f.control) +
+    " · " +
+    escapeText(f.severity) +
+    "</small></td>" +
+    '<td class="amount">' +
+    displayValue(f) +
+    "</td><td>" +
+    badge(f.status) +
+    "</td></tr>"
+  );
+}
+function showDetail() {
+  const f = selection.find((r) => r.id === current);
+  if (!f) {
+    aside.innerHTML = "<p>Select a finding to inspect its evidence.</p>";
+    return;
+  }
+  const c = control(f.control);
+  const related = findings.filter((r) => r.subject === f.subject);
+  const peers = related.filter((r) => r.id !== f.id);
+  aside.innerHTML =
+    '<div class="detailtop"><span class="ident">' +
+    escapeText(f.id) +
+    "</span>" +
+    badge(f.status) +
+    "</div>" +
+    "<h2>" +
+    escapeText(c.name) +
+    "</h2><p>" +
+    escapeText(f.subject) +
+    " · " +
+    escapeText(f.label) +
+    " · " +
+    displayValue(f) +
+    " UTC</p>" +
+    '<div class="box"><h3>Shift handover · 06:00</h3><p>' +
+    escapeText(f.evidence) +
+    "</p></div>" +
+    "<h3>Retest · 08:00</h3><p>" +
+    escapeText(f.retest) +
+    "</p>" +
+    "<h3>" +
+    escapeText(c.owner) +
+    " · " +
+    (f.status === "Closed" ? "Closure criteria" : "Follow-up") +
+    "</h3><p>" +
+    escapeText(f.status === "Closed" ? c.proof : f.action) +
+    "</p>" +
+    "<hr><p><strong>" +
+    caseSummary(related) +
+    "</strong></p>" +
+    (peers.length
+      ? '<div class="related">Also flagged' +
+        peers
+          .map(
+            (s, i) =>
+              '<button class="link" data-peer="' +
+              i +
+              '">' +
+              escapeText(s.control) +
+              " · " +
+              s.status +
+              "</button>",
+          )
+          .join("") +
+        "</div>"
+      : "") +
+    timeline(f) +
+    '<button id="back" class="link">↑ Back to findings</button>';
+  aside.querySelectorAll("[data-peer]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const peer = peers[Number(b.dataset.peer)];
+        if (!selection.includes(peer)) {
+          status = "All";
+          search.value = f.subject;
+          rule.value = "";
+        }
+        current = peer.id;
+        render();
+        aside.focus({ preventScroll: true });
+        if (innerWidth <= 950) aside.scrollIntoView();
+      }),
+  );
+  byId("back").onclick = () => {
+    byId("work").scrollIntoView();
+    search.focus({ preventScroll: true });
+  };
+}
+function activate(f) {
+  current = f.id;
+  Array.from(queue.children).forEach((tr, i) => {
+    tr.classList.toggle("active", selection[i].id === current);
+    tr.querySelector("button").setAttribute(
+      "aria-pressed",
+      selection[i].id === current,
+    );
+  });
+  showDetail();
+  if (innerWidth <= 950) {
+    aside.scrollIntoView();
+    aside.focus({ preventScroll: true });
+  }
+}
+function render() {
+  const term = search.value.trim().toLowerCase();
+  for (const b of statusButtons)
+    b.setAttribute("aria-pressed", String(b.textContent === status));
+  selection = findings.filter((f) => {
+    const c = control(f.control);
+    const corpus = [
+      f.subject,
+      f.control,
+      f.id,
+      f.label,
+      c.name,
+      c.owner,
+      f.evidence,
+      f.retest,
+      f.action,
+      f.severity,
+      ...(f.events || []).map((e) => e.text),
+    ].join(" ");
+    return (
+      (!rule.value || rule.value === c.id) &&
+      (status === "All" ||
+        status === f.status ||
+        (status === "High severity" && f.severity === "High")) &&
+      corpus.toLowerCase().includes(term)
+    );
+  });
+  if (!selection.some((f) => f.id === current)) current = selection[0]?.id;
+  byId("count").textContent =
+    selection.length + " of " + findings.length + " findings";
+  byId("empty").hidden = selection.length > 0;
+  byId("export").disabled = !selection.length;
+  queue.innerHTML = selection.map(row).join("");
+  Array.from(queue.children).forEach(
+    (tr, i) => (tr.onclick = () => activate(selection[i])),
+  );
+  byId("subtotal").innerHTML = subtotal(selection);
+  showDetail();
+}
+function reset(filter = "") {
+  rule.value = filter;
+  search.value = "";
+  status = "All";
+  current = null;
+  render();
+}
+byId("clear").onclick = () => reset();
+for (const b of statusButtons)
+  b.onclick = () => {
+    status = b.textContent;
+    render();
+  };
+search.oninput = render;
+rule.onchange = render;
+const matrix = byId("matrix");
+function switchView(useMatrix, brief = false) {
+  byId("brief").hidden = !brief;
+  byId("briefTab").setAttribute("aria-pressed", String(brief));
+  byId("work").hidden = useMatrix || brief;
+  matrix.hidden = !useMatrix;
+  byId("export").hidden = useMatrix || brief;
+  byId("casesTab").setAttribute("aria-pressed", String(!useMatrix && !brief));
+  byId("controlsTab").setAttribute("aria-pressed", String(useMatrix));
+}
+byId("briefTab").onclick = () => switchView(false, true);
+byId("brief")
+  .querySelectorAll("[data-find]")
+  .forEach(
+    (b) =>
+      (b.onclick = () => {
+        switchView(false);
+        status = "All";
+        rule.value = "";
+        current = null;
+        search.value = b.dataset.find;
+        render();
+        byId("casesTab").scrollIntoView();
+        byId("casesTab").focus({ preventScroll: true });
+      }),
+  );
+byId("casesTab").onclick = () => switchView(false);
+byId("controlsTab").onclick = () => switchView(true);
+matrix.innerHTML = controls
+  .map((c) => {
+    const matches = findings.filter((f) => f.control === c.id);
+    const tested = data.tested?.[c.id] ?? data.population;
+    return (
+      '<article class="panel rulecard"><div class="cardhead"><span class="ident">' +
+      escapeText(c.id) +
+      "</span><small>" +
+      tested +
+      " checks · " +
+      open(matches).length +
+      " open after retest</small></div>" +
+      "<h2>" +
+      escapeText(c.name) +
+      "</h2><p>" +
+      escapeText(c.rule) +
+      "</p><h3>Risk</h3><p>" +
+      escapeText(c.risk) +
+      "</p>" +
+      "<h3>Evidence · " +
+      escapeText(c.owner) +
+      "</h3><p>" +
+      escapeText(c.proof) +
+      '</p><button class="link">Review findings (' +
+      matches.length +
+      ") →</button></article>"
+    );
+  })
+  .join("");
+matrix.querySelectorAll("button").forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      switchView(false);
+      reset(controls[i].id);
+      byId("casesTab").focus();
+    }),
+);
+function csvCell(value) {
+  let s = String(value);
+  if (/^[\s]*[=+@-]/.test(s)) s = "'" + s;
+  return '"' + s.replaceAll('"', '""') + '"';
+}
+byId("export").onclick = () => {
+  const rows = [
+    [
+      "finding_id",
+      "control",
+      "subject",
+      "label",
+      "time_utc",
+      "severity",
+      "owner",
+      "status",
+      "evidence",
+      "action",
+      "retest",
+    ],
+    ...selection.map((f) => [
+      f.id,
+      f.control,
+      f.subject,
+      f.label,
+      exportValue(f),
+      f.severity,
+      control(f.control).owner,
+      f.status,
+      f.evidence,
+      f.action,
+      f.retest,
+    ]),
+  ];
+  const file = new Blob(
+    ["\ufeff" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n")],
+    { type: "text/csv;charset=utf-8" },
+  );
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(file);
+  a.download = "batch-findings-" + data.as_of + ".csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+render();
+</script>
+</body>
+</html>

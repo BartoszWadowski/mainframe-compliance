@@ -1,0 +1,487 @@
+{
+  "as_of": "2026-12-19",
+  "population": 30,
+  "controls": [
+    {
+      "id": "MF01",
+      "name": "Escalation SLA",
+      "owner": "Shift lead",
+      "rule": "Escalate every non-accepted result within 15 minutes of the run ending.",
+      "risk": "Delayed response can affect dependent jobs and customer deadlines.",
+      "proof": "An incident reference, escalation timestamp and matching failed run ID."
+    },
+    {
+      "id": "MF02",
+      "name": "Restart approval",
+      "owner": "Duty manager",
+      "rule": "An independent duty lead must approve each retry after failure and before restart.",
+      "risk": "An unapproved replay can post duplicate entries.",
+      "proof": "A dated approval tied to the retry, with the lead and operator identified."
+    },
+    {
+      "id": "MF03",
+      "name": "Completion cutoff",
+      "owner": "Batch service owner",
+      "rule": "Each job must finish with a result allowed by its schedule by the cutoff.",
+      "risk": "A missing or delayed output can leave downstream reports incomplete.",
+      "proof": "A scheduler run ID, an accepted result and an end time by the cutoff."
+    },
+    {
+      "id": "MF04",
+      "name": "Output reconciliation",
+      "owner": "Data control lead",
+      "rule": "For jobs with a manifest, confirm the final accepted output row count by handover.",
+      "risk": "A successful return code can conceal missing or duplicated records.",
+      "proof": "A control total matching the manifest, tied to the accepted run."
+    }
+  ],
+  "attempts": 33,
+  "evidence_records": 21,
+  "tested": {
+    "MF01": 5,
+    "MF02": 4,
+    "MF03": 30,
+    "MF04": 13
+  },
+  "start": "2026-12-18T22:00Z",
+  "handover": "2026-12-19T06:00Z",
+  "retest_at": "2026-12-19T08:00Z",
+  "findings": [
+    {
+      "id": "MF01-J04010",
+      "control": "MF01",
+      "time": "23:56",
+      "evidence": "J04010 ended ABEND at 23:56. INC-850 at 00:13, 17 min against a 15 min limit.",
+      "action": "Check the incident log and escalate any unresolved delay to the shift lead.",
+      "severity": "High",
+      "subject": "PAYPOST",
+      "label": "Payments",
+      "status": "Open",
+      "retest": "Unresolved at 08:00. J04010 ended ABEND at 23:56. INC-850 at 00:13, 17 min against a 15 min limit.",
+      "events": [
+        {
+          "time": "23:40",
+          "text": "J04010 started by OP01"
+        },
+        {
+          "time": "23:56",
+          "text": "J04010 ended ABEND (exception)"
+        },
+        {
+          "time": "00:09",
+          "text": "Approval APR-851 by LEAD1"
+        },
+        {
+          "time": "00:13",
+          "text": "Escalation INC-850 by OP01"
+        },
+        {
+          "time": "00:14",
+          "text": "J04011 started by OP01"
+        },
+        {
+          "time": "00:27",
+          "text": "J04011 ended RC00 (accepted)"
+        },
+        {
+          "time": "00:30",
+          "text": "Scheduled completion cutoff"
+        },
+        {
+          "time": "00:31",
+          "text": "Output check CTL-852 by CTRL1 · 12,600 of 12,600 rows"
+        },
+        {
+          "time": "06:00",
+          "text": "Shift handover"
+        },
+        {
+          "time": "06:40",
+          "text": "APR-851 received for retest"
+        }
+      ]
+    },
+    {
+      "id": "MF02-J04011",
+      "control": "MF02",
+      "time": "00:14",
+      "evidence": "J04011 restarted by OP01 at 00:14. No approval available.",
+      "action": "Verify independent prior approval and review any replay impact with the duty manager.",
+      "severity": "High",
+      "subject": "PAYPOST",
+      "label": "Payments",
+      "status": "Closed",
+      "retest": "Verified at 08:00. J04011 restarted by OP01 at 00:14. APR-851 from LEAD1 at 00:09.",
+      "events": [
+        {
+          "time": "23:40",
+          "text": "J04010 started by OP01"
+        },
+        {
+          "time": "23:56",
+          "text": "J04010 ended ABEND (exception)"
+        },
+        {
+          "time": "00:09",
+          "text": "Approval APR-851 by LEAD1"
+        },
+        {
+          "time": "00:13",
+          "text": "Escalation INC-850 by OP01"
+        },
+        {
+          "time": "00:14",
+          "text": "J04011 started by OP01"
+        },
+        {
+          "time": "00:27",
+          "text": "J04011 ended RC00 (accepted)"
+        },
+        {
+          "time": "00:30",
+          "text": "Scheduled completion cutoff"
+        },
+        {
+          "time": "00:31",
+          "text": "Output check CTL-852 by CTRL1 · 12,600 of 12,600 rows"
+        },
+        {
+          "time": "06:00",
+          "text": "Shift handover"
+        },
+        {
+          "time": "06:40",
+          "text": "APR-851 received for retest"
+        }
+      ]
+    },
+    {
+      "id": "MF02-J04013",
+      "control": "MF02",
+      "time": "00:56",
+      "evidence": "J04013 restarted by OP01 at 00:56. APR-854 from LEAD1 at 00:59.",
+      "action": "Verify independent prior approval and review any replay impact with the duty manager.",
+      "severity": "High",
+      "subject": "CARDCLR",
+      "label": "Cards",
+      "status": "Open",
+      "retest": "Unresolved at 08:00. J04013 restarted by OP01 at 00:56. APR-854 from LEAD1 at 00:59.",
+      "events": [
+        {
+          "time": "00:30",
+          "text": "J04012 started by OP01"
+        },
+        {
+          "time": "00:45",
+          "text": "J04012 ended RC04 (exception)"
+        },
+        {
+          "time": "00:53",
+          "text": "Escalation INC-853 by OP01"
+        },
+        {
+          "time": "00:56",
+          "text": "J04013 started by OP01"
+        },
+        {
+          "time": "00:59",
+          "text": "Approval APR-854 by LEAD1"
+        },
+        {
+          "time": "01:05",
+          "text": "J04013 ended RC00 (accepted)"
+        },
+        {
+          "time": "01:13",
+          "text": "Output check CTL-855 by CTRL1 · 8,448 of 8,450 rows"
+        },
+        {
+          "time": "01:20",
+          "text": "Scheduled completion cutoff"
+        },
+        {
+          "time": "06:00",
+          "text": "Shift handover"
+        }
+      ]
+    },
+    {
+      "id": "MF04-J04013",
+      "control": "MF04",
+      "time": "01:05",
+      "evidence": "J04013 expected 8,450 rows. CTL-855 shows 8,448 at 01:13.",
+      "action": "Reconcile the output against the source manifest before downstream release.",
+      "severity": "Medium",
+      "subject": "CARDCLR",
+      "label": "Cards",
+      "status": "Open",
+      "retest": "Unresolved at 08:00. J04013 expected 8,450 rows. CTL-855 shows 8,448 at 01:13.",
+      "events": [
+        {
+          "time": "00:30",
+          "text": "J04012 started by OP01"
+        },
+        {
+          "time": "00:45",
+          "text": "J04012 ended RC04 (exception)"
+        },
+        {
+          "time": "00:53",
+          "text": "Escalation INC-853 by OP01"
+        },
+        {
+          "time": "00:56",
+          "text": "J04013 started by OP01"
+        },
+        {
+          "time": "00:59",
+          "text": "Approval APR-854 by LEAD1"
+        },
+        {
+          "time": "01:05",
+          "text": "J04013 ended RC00 (accepted)"
+        },
+        {
+          "time": "01:13",
+          "text": "Output check CTL-855 by CTRL1 · 8,448 of 8,450 rows"
+        },
+        {
+          "time": "01:20",
+          "text": "Scheduled completion cutoff"
+        },
+        {
+          "time": "06:00",
+          "text": "Shift handover"
+        }
+      ]
+    },
+    {
+      "id": "MF01-J04014",
+      "control": "MF01",
+      "time": "01:20",
+      "evidence": "J04014 ended RC08 at 01:20. No escalation record available. Due by 01:35.",
+      "action": "Check the incident log and escalate any unresolved delay to the shift lead.",
+      "severity": "High",
+      "subject": "GLMERGE",
+      "label": "General ledger",
+      "status": "Closed",
+      "retest": "Verified at 08:00. J04014 ended RC08 at 01:20. INC-856 at 01:29, 9 min against a 15 min limit.",
+      "events": [
+        {
+          "time": "01:05",
+          "text": "J04014 started by OP01"
+        },
+        {
+          "time": "01:20",
+          "text": "J04014 ended RC08 (exception)"
+        },
+        {
+          "time": "01:29",
+          "text": "Escalation INC-856 by OP01"
+        },
+        {
+          "time": "01:30",
+          "text": "Approval APR-857 by LEAD1"
+        },
+        {
+          "time": "01:39",
+          "text": "J04015 started by OP01"
+        },
+        {
+          "time": "01:45",
+          "text": "Scheduled completion cutoff"
+        },
+        {
+          "time": "01:52",
+          "text": "J04015 ended RC00 (accepted)"
+        },
+        {
+          "time": "02:00",
+          "text": "Output check CTL-858 by CTRL1 · 26,790 of 26,790 rows"
+        },
+        {
+          "time": "06:00",
+          "text": "Shift handover"
+        },
+        {
+          "time": "06:28",
+          "text": "INC-856 received for retest"
+        }
+      ]
+    },
+    {
+      "id": "MF03-GLMERGE",
+      "control": "MF03",
+      "time": "01:45",
+      "evidence": "Due by 01:45. J04015 ended RC00 at 01:52.",
+      "action": "Confirm completion with scheduling, assess downstream impact and record the handover decision.",
+      "severity": "High",
+      "subject": "GLMERGE",
+      "label": "General ledger",
+      "status": "Open",
+      "retest": "Unresolved at 08:00. Due by 01:45. J04015 ended RC00 at 01:52.",
+      "events": [
+        {
+          "time": "01:05",
+          "text": "J04014 started by OP01"
+        },
+        {
+          "time": "01:20",
+          "text": "J04014 ended RC08 (exception)"
+        },
+        {
+          "time": "01:29",
+          "text": "Escalation INC-856 by OP01"
+        },
+        {
+          "time": "01:30",
+          "text": "Approval APR-857 by LEAD1"
+        },
+        {
+          "time": "01:39",
+          "text": "J04015 started by OP01"
+        },
+        {
+          "time": "01:45",
+          "text": "Scheduled completion cutoff"
+        },
+        {
+          "time": "01:52",
+          "text": "J04015 ended RC00 (accepted)"
+        },
+        {
+          "time": "02:00",
+          "text": "Output check CTL-858 by CTRL1 · 26,790 of 26,790 rows"
+        },
+        {
+          "time": "06:00",
+          "text": "Shift handover"
+        },
+        {
+          "time": "06:28",
+          "text": "INC-856 received for retest"
+        }
+      ]
+    },
+    {
+      "id": "MF01-J04017",
+      "control": "MF01",
+      "time": "03:18",
+      "evidence": "J04017 ended ABEND at 03:18. No escalation record available. Due by 03:33.",
+      "action": "Check the incident log and escalate any unresolved delay to the shift lead.",
+      "severity": "High",
+      "subject": "RISKETL",
+      "label": "Risk",
+      "status": "Open",
+      "retest": "Unresolved at 08:00. J04017 ended ABEND at 03:18. No escalation record available. Due by 03:33.",
+      "events": [
+        {
+          "time": "03:06",
+          "text": "J04017 started by OP02"
+        },
+        {
+          "time": "03:18",
+          "text": "J04017 ended ABEND (exception)"
+        },
+        {
+          "time": "04:15",
+          "text": "Scheduled completion cutoff"
+        },
+        {
+          "time": "06:00",
+          "text": "Shift handover"
+        }
+      ]
+    },
+    {
+      "id": "MF03-RISKETL",
+      "control": "MF03",
+      "time": "04:15",
+      "evidence": "Due by 04:15. J04017 ended ABEND at 03:18.",
+      "action": "Confirm completion with scheduling, assess downstream impact and record the handover decision.",
+      "severity": "High",
+      "subject": "RISKETL",
+      "label": "Risk",
+      "status": "Open",
+      "retest": "Unresolved at 08:00. Due by 04:15. J04017 ended ABEND at 03:18.",
+      "events": [
+        {
+          "time": "03:06",
+          "text": "J04017 started by OP02"
+        },
+        {
+          "time": "03:18",
+          "text": "J04017 ended ABEND (exception)"
+        },
+        {
+          "time": "04:15",
+          "text": "Scheduled completion cutoff"
+        },
+        {
+          "time": "06:00",
+          "text": "Shift handover"
+        }
+      ]
+    },
+    {
+      "id": "MF04-J04016",
+      "control": "MF04",
+      "time": "04:45",
+      "evidence": "J04016 expected 920 rows. No output total available.",
+      "action": "Reconcile the output against the source manifest before downstream release.",
+      "severity": "Medium",
+      "subject": "FXEXPORT",
+      "label": "Treasury",
+      "status": "Closed",
+      "retest": "Verified at 08:00. J04016 expected 920 rows. CTL-859 shows 920 at 04:52.",
+      "events": [
+        {
+          "time": "04:26",
+          "text": "J04016 started by OP01"
+        },
+        {
+          "time": "04:45",
+          "text": "J04016 ended RC00 (accepted)"
+        },
+        {
+          "time": "04:52",
+          "text": "Output check CTL-859 by CTRL1 · 920 of 920 rows"
+        },
+        {
+          "time": "05:00",
+          "text": "Scheduled completion cutoff"
+        },
+        {
+          "time": "06:00",
+          "text": "Shift handover"
+        },
+        {
+          "time": "06:50",
+          "text": "CTL-859 received for retest"
+        }
+      ]
+    },
+    {
+      "id": "MF03-ACCTSUM",
+      "control": "MF03",
+      "time": "04:50",
+      "evidence": "Due by 04:50. No run in the scheduler extract.",
+      "action": "Confirm completion with scheduling, assess downstream impact and record the handover decision.",
+      "severity": "High",
+      "subject": "ACCTSUM",
+      "label": "Accounts",
+      "status": "Open",
+      "retest": "Unresolved at 08:00. Due by 04:50. No run in the scheduler extract.",
+      "events": [
+        {
+          "time": "04:50",
+          "text": "Scheduled completion cutoff"
+        },
+        {
+          "time": "06:00",
+          "text": "Shift handover"
+        }
+      ]
+    }
+  ]
+}

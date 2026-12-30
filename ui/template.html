@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Batch compliance review</title>
+  <style>__STYLE__</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="brand"><svg width="34" height="32" viewBox="0 0 34 32" aria-hidden="true"><rect x="1" y="2" width="32" height="28" rx="7" stroke="#63e2c3" stroke-width="1.8" fill="#153946"/><path d="m8 10 6 6-6 6m9-1h8" fill="none" stroke="#63e2c3" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/></svg> Mainframe Operations</div>
+    <div class="stamp"><span>Synthetic data</span><time id="stamp"></time></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Batch compliance review</h1>
+      <p id="subtitle"></p>
+    </div>
+    <button id="export" class="solid"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export filtered CSV</button>
+  </div>
+  <section id="metrics" aria-label="Full review metrics"></section>
+  <nav class="tabs" aria-label="Views">
+    <button aria-pressed="true" id="casesTab">Findings</button>
+    <button aria-pressed="false" id="controlsTab">Control matrix</button>
+    <button aria-pressed="false" id="briefTab" lang="pl">Omówienie PL</button>
+  </nav>
+  <section id="brief" lang="pl" hidden><div class="briefstart">
+  <h2>Co przekazać porannej zmianie?</h2>
+  <p>Nocna zmiana trwa od 22:00 do 06:00 UTC. O 08:00 kontroler ponawia testy po otrzymaniu dodatkowych dowodów. Przy każdym zdarzeniu rozróżnij czas wykonania czynności i moment, w którym jej potwierdzenie trafiło do kontrolera. To fikcyjny scenariusz z 18 i 19 grudnia 2026 r.</p>
+</div>
+<article class="panel rulecard">
+  <span class="ident">01 / PAYPOST</span>
+  <h2>Zgoda na czas, dowód po zmianie</h2>
+  <p>Zadanie zakończyło się awaryjnie o 23:56. Operator dokonał eskalacji o 00:13. Upłynęło 17 minut przy limicie 15 minut. Kolejny przebieg zakończył się pomyślnie o 00:27.</p>
+  <h3>Co zamknąć o 08:00?</h3>
+  <p>Zgodę na restart wydano o 00:09, przed startem o 00:14. Potwierdzenie APR-851 wpłynęło o 06:40. Można zamknąć kwestię zgody. Opóźnienie eskalacji pozostaje do wyjaśnienia przez kierownika zmiany.</p>
+  <button class="link" data-find="PAYPOST">Sprawdź oś czasu →</button>
+</article>
+<article class="panel rulecard">
+  <span class="ident">02 / CARDCLR</span>
+  <h2>Kod RC00, a brakuje dwóch rekordów</h2>
+  <p>Ponowny przebieg ruszył o 00:56. Zgodę wydano dopiero o 00:59. Wynik zawiera 8 448 z oczekiwanych 8 450 rekordów.</p>
+  <h3>Decyzja</h3>
+  <p>Wstrzymać przekazanie wyniku do czasu uzgodnienia danych. Porównać identyfikatory rekordów i sprawdzić duplikaty. Osobno wyjaśnić z kierownikiem, dlaczego zadanie uruchomiono przed uzyskaniem zgody.</p>
+  <button class="link" data-find="CARDCLR">Zobacz obie nieprawidłowości →</button>
+</article>
+<article class="panel rulecard">
+  <span class="ident">03 / ACCTSUM</span>
+  <h2>Brak śladu uruchomienia</h2>
+  <p>Według harmonogramu zadanie powinno zakończyć się do 04:50. W eksporcie brakuje przebiegu. Analiza wyłącznie uruchomionych zadań pominęłaby tę pozycję.</p>
+  <h3>Decyzja</h3>
+  <p>Poprosić zespół planowania o potwierdzenie wykonania i sprawdzić kompletność eksportu. Ustalić, które zespoły oczekują wyniku. Nie zakładać, że sam brak wpisu przesądza o awarii.</p>
+  <button class="link" data-find="ACCTSUM">Sprawdź termin →</button>
+</article>
+<article class="panel rulecard">
+  <span class="ident">04 / FXEXPORT</span>
+  <h2>Kiedy można zamknąć ustalenie?</h2>
+  <p>Przy przekazaniu zmiany brakowało raportu. Potwierdzenie CTL-859 dostarczone o 06:50 pokazuje, że już o 04:52 sprawdzono 920 rekordów. Zgadza się to z oczekiwaną liczbą.</p>
+  <h3>Decyzja</h3>
+  <p>Zamknąć ustalenie dotyczące uzgodnienia liczby rekordów. Sprawdzenie treści rekordów wymagałoby dodatkowych danych.</p>
+  <button class="link" data-find="FXEXPORT">Otwórz dowód zamknięcia →</button>
+</article>
+</section>
+  <section id="matrix" hidden></section>
+  <div id="work">
+    <section class="queue panel">
+      <div class="tools">
+        <div class="filters">
+          <div class="search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg>
+            <input id="query" type="search" autocomplete="off" placeholder="Job, run ID or evidence" aria-label="Search findings">
+          </div>
+          <select id="rule" aria-label="Control"><option value="">All controls</option></select>
+        </div>
+        <div class="scopes">
+          <div id="status" role="group" aria-label="Finding status">
+            <button aria-pressed="true">All</button>
+            <button aria-pressed="false">Open</button>
+            <button aria-pressed="false">Closed</button>
+            <button aria-pressed="false">High severity</button>
+          </div>
+          <small id="count" aria-live="polite"></small>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>Job</th><th>Control</th><th>Time · UTC</th><th>Status</th></tr></thead>
+        <tbody id="lines"></tbody>
+      </table>
+      <p id="empty" hidden>No matching findings. <button id="clear" class="link">Clear filters</button></p>
+      <div class="subtotal" id="subtotal"></div>
+    </section>
+    <aside id="detail" class="panel" tabindex="-1" aria-label="Selected finding"></aside>
+  </div>
+  <footer>
+    <p>Synthetic z/OS-style batch records. Times are UTC across midnight. The job timeline includes evidence received after handover. A successful retry does not erase an earlier breach.</p>
+    <p>Summary figures cover the full review. Filters affect the findings list and CSV export.</p>
+  </footer>
+</main>
+<script type="application/json" id="snapshot">__DATA__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>
