@@ -1,6 +1,12 @@
 # Mainframe compliance · Przekazanie nocnej zmiany
 
-Otwórz `index.html` w przeglądarce i wybierz **Omówienie PL**. Wyszukiwanie w zakładce **Findings** działa po nazwie zadania, numerze przebiegu i identyfikatorze dowodu. Kliknij wiersz, aby zobaczyć oś czasu. Wszystkie godziny podano w UTC.
+[English overview](README.md) · [Wyniki kontroli](reports/findings.csv) · [Opis reguł](controls.pl.md)
+
+**Czy można zamknąć oba ustalenia dla PAYPOST?** Zgodę na ponowne uruchomienie wydano o 00:09, pięć minut przed restartem. Dowód dotarł później, ale potwierdził zachowanie wymaganej kolejności. Drugie ustalenie pozostaje otwarte, bo zgłoszenie przekazano po 17 minutach przy limicie 15 minut.
+
+## Jak sprawdzić dane w symulacji
+
+Wybierz na GitHubie **Code → Download ZIP** i rozpakuj archiwum. Otwórz `index.html` w przeglądarce i wybierz **Omówienie PL**. Wyszukiwanie w zakładce **Findings** działa po nazwie zadania, numerze przebiegu i identyfikatorze dowodu. Kliknij wiersz, aby zobaczyć oś czasu. Wszystkie godziny podano w UTC.
 
 ## Notatka dla zmiany dziennej
 
