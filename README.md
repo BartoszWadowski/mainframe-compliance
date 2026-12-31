@@ -1,10 +1,24 @@
-# Mainframe compliance · Night shift review
+# Mainframe Compliance · Batch controls and audit evidence
 
-[Omówienie po polsku](README.pl.md) · [Control design and data dictionary](methodology.md) · [Findings and retest](reports/findings.csv)
+[Po polsku](README.pl.md) · [Control design](methodology.md) · [Findings and retest](reports/findings.csv)
 
-**CARDCLR finished with RC00. Should the next team use its output?** The duty lead approved the retry three minutes after it started. The output contains 8,448 of the 8,450 expected records. Reconcile the missing records and investigate the restart decision separately.
+**CARDCLR returned RC00, but two records were missing.** The job produced 8,448 of 8,450 expected records. The duty lead also approved the restart three minutes after it began. The next shift needs to reconcile the output and investigate the late approval separately.
 
-Open **index.html** in a browser. Select a finding to inspect its evidence and chronological job history. **Omówienie PL** contains four guided cases in Polish. This is a local simulation with fictional z/OS-style extracts.
+I built this Python review using fictional z/OS-style extracts. It checks escalation times, restart approvals, scheduled runs and output counts.
+
+## What changed after the evidence review?
+
+| Case | What the reviewer found | Decision at 08:00 UTC |
+| --- | --- | --- |
+| PAYPOST · restart | Approval at 00:09 preceded the 00:14 restart. The reviewer received the evidence later. | Close the approval finding. |
+| PAYPOST · escalation | The incident was logged after 17 minutes against a 15-minute limit. | Keep the escalation finding open. |
+| CARDCLR · restart | The retry started at 00:56. Approval followed at 00:59. | Keep the approval finding open. |
+
+[Inspect the evidence and actions for all ten findings](reports/findings.csv)
+
+## Explore the dashboard
+
+On GitHub, choose **Code → Download ZIP**, extract the folder and open `index.html` locally. Select a finding to see the job timeline. **Omówienie PL** includes four guided cases in Polish.
 
 ![Night shift dashboard with paired escalation and restart findings and a UTC job timeline](reports/preview.png)
 
@@ -31,3 +45,7 @@ python -m unittest discover -v
 ```
 
 [build.py](build.py) runs [review.py](review.py), refreshes [reports](reports) and generates the self-contained dashboard. The source extracts are in [data](data). The [methodology](methodology.md) describes the two cutoffs, test populations, handling of missing records and limits. [Polish control notes](controls.pl.md) include source links. The tests and static preview refer to the supplied scenario.
+
+## Related case
+
+[SAP Access Review](https://github.com/BartoszWadowski/sap-access-review) examines conflicting payment roles and access retained after departure.
